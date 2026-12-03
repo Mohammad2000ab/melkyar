@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#14243a">
+<title>ملک‌یار | دفتر املاک شخصی</title>
+<style>
+:root{--navy:#14243a;--navy2:#203653;--gold:#d8b46a;--bg:#f4f6f9;--ink:#172235;--muted:#758196;--line:#e4e8ef;--white:#fff;--green:#23845d;--red:#b94a48}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;font-size:14px}
+header{background:linear-gradient(135deg,var(--navy),#263f60);color:white;padding:22px 18px 26px;border-radius:0 0 24px 24px}
+.top{display:flex;align-items:center;justify-content:space-between}.brand{font-size:23px;font-weight:800;letter-spacing:-1px}.brand b{color:var(--gold)}.sub{color:#c6d0df;font-size:12px;margin-top:5px}
+.pill{border:1px solid #536781;border-radius:30px;padding:7px 10px;color:#e8d4a7;font-size:11px}
+main{max-width:760px;margin:auto;padding:16px 14px 90px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:-8px}
+.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:14px;box-shadow:0 4px 16px #13243a0a}
+.stat .num{font-size:25px;font-weight:800;color:var(--navy);margin-top:7px}.stat .lbl{color:var(--muted);font-size:12px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:18px 0}
+.tab{border:1px solid var(--line);background:white;color:var(--navy);border-radius:12px;padding:11px 4px;font:inherit;font-size:12px}
+.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
+.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:13px}
+h2{font-size:17px;margin:0 0 14px;color:var(--navy)}h3{font-size:14px;margin:0 0 8px}
+label{display:block;color:#4d5b70;font-size:12px;margin:11px 0 6px}
+input,select,textarea{width:100%;border:1px solid #dce2eb;border-radius:10px;padding:12px;background:#fff;font:inherit;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d8b46a22}
+textarea{min-height:75px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.btn{border:0;border-radius:11px;padding:12px 15px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--navy);color:white;width:100%;margin-top:15px}.gold{background:var(--gold);color:#18263a}.soft{background:#edf1f6;color:var(--navy)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{flex:1}
+.search{margin-bottom:12px}
+.item{border:1px solid var(--line);border-radius:13px;padding:13px;margin:10px 0;background:#fff}
+.itemtop{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.tag{font-size:11px;background:#f3ead7;color:#77591e;padding:5px 8px;border-radius:20px;white-space:nowrap}
+.meta{color:var(--muted);font-size:12px;line-height:2;margin-top:6px}
+.price{font-weight:800;color:var(--navy);margin-top:6px}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+.hidden{display:none!important}.hint{font-size:11px;color:var(--muted);line-height:1.9;margin-top:8px}
+footer{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;border-top:1px solid var(--line);padding:9px 14px;text-align:center;color:var(--muted);font-size:10px;backdrop-filter:blur(8px)}
+.toast{position:fixed;bottom:65px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;padding:11px 16px;border-radius:30px;display:none;z-index:5;box-shadow:0 5px 20px #0002}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div><div class="brand">ملک<b>‌یار</b></div><div class="sub">دفتر هوشمند مشاور املاک شما</div></div><div class="pill">نسخه ۱.۰</div></div>
+</header>
+<main>
+ <section class="stats">
+  <div class="stat"><div class="lbl">کل فایل‌های ملک</div><div class="num" id="propertyCount">۰</div></div>
+  <div class="stat"><div class="lbl">کل مشتری‌ها</div><div class="num" id="customerCount">۰</div></div>
+  <div class="stat"><div class="lbl">فایل‌های موجود</div><div class="num" id="activeCount">۰</div></div>
+  <div class="stat"><div class="lbl">پیگیری‌های ثبت‌شده</div><div class="num" id="followCount">۰</div></div>
+ </section>
+ <nav class="tabs">
+  <button class="tab active" data-tab="home">خانه</button>
+  <button class="tab" data-tab="properties">ملک‌ها</button>
+  <button class="tab" data-tab="customers">مشتری‌ها</button>
+  <button class="tab" data-tab="backup">پشتیبان</button>
+  <button class="tab" data-tab="about">درباره</button>
+ </nav>
+
+ <section id="home" class="view">
+  <div class="panel">
+   <h2>به ملک‌یار خوش آمدی</h2>
+   <p class="meta">اطلاعات فایل‌ها و مشتری‌هایت را اینجا ثبت و مدیریت کن. اطلاعات این نسخه روی همین دستگاه ذخیره می‌شود.</p>
+   <div class="actions">
+    <button class="btn gold" onclick="showTab('properties');document.getElementById('propertyForm').scrollIntoView({behavior:'smooth'})">＋ ثبت ملک</button>
+    <button class="btn soft" onclick="showTab('customers');document.getElementById('customerForm').scrollIntoView({behavior:'smooth'})">＋ ثبت مشتری</button>
+   </div>
+  </div>
+  <div class="panel"><h2>آخرین فایل‌های ثبت‌شده</h2><div id="recentProperties"></div></div>
+  <div class="panel"><h2>آخرین مشتری‌های ثبت‌شده</h2><div id="recentCustomers"></div></div>
+ </section>
+
+ <section id="properties" class="view hidden">
+  <div class="panel" id="propertyForm">
+   <h2>ثبت ملک جدید</h2>
+   <form id="pForm">
+    <div class="grid2">
+     <div><label>نوع ملک *</label><select name="type" required><option value="">انتخاب کن</option><option>آپارتمان</option><option>خانه / ویلایی</option><option>زمین</option><option>مغازه</option><option>دفتر کار</option><option>کلنگی</option><option>سایر</option></select></div>
+     <div><label>نوع معامله *</label><select name="deal" required><option value="">انتخاب کن</option><option>فروش</option><option>اجاره</option><option>پیش‌فروش</option><option>رهن کامل</option></select></div>
+     <div><label>شهر</label><input name="city" placeholder="مثلاً شیراز"></div>
+     <div><label>محله / منطقه</label><input name="area" placeholder="مثلاً معالی‌آباد"></div>
+     <div><label>متراژ (متر)</label><input name="areaSize" type="number" min="0"></div>
+     <div><label>تعداد خواب</label><input name="beds" type="number" min="0"></div>
+     <div><label>قیمت کل (تومان)</label><input name="price" type="number" min="0" placeholder="مثلاً ۱۵۰۰۰۰۰۰۰۰۰"></div>
+     <div><label>قیمت هر متر (تومان)</label><input name="meterPrice" type="number" min="0"></div>
+     <div><label>طبقه</label><input name="floor" placeholder="مثلاً همکف یا ۲"></div>
+     <div><label>سال ساخت</label><input name="year" placeholder="مثلاً ۱۴۰۳"></div>
+     <div><label>نام مالک</label><input name="owner" placeholder="نام مالک"></div>
+     <div><label>شماره مالک</label><input name="phone" type="tel" placeholder="شماره تماس"></div>
+    </div>
+    <label>امکانات و مشخصات</label><input name="features" placeholder="آسانسور، پارکینگ، انباری، تراس...">
+    <label>وضعیت فایل</label><select name="status"><option>موجود</option><option>در حال مذاکره</option><option>فروخته‌شده</option><option>اجاره‌رفته</option><option>بایگانی</option></select>
+    <label>توضیحات تکمیلی</label><textarea name="notes" placeholder="نکات مهم ملک، شرایط مالک و ..."></textarea>
+    <button class="btn primary" type="submit">ذخیره ملک</button>
+   </form>
+  </div>
+  <div class="panel"><h2>فهرست ملک‌ها</h2><input class="search" id="pSearch" placeholder="جست‌وجو بر اساس محله، مالک، نوع ملک..."><div id="propertyList"></div></div>
+ </section>
+
+ <section id="customers" class="view hidden">
+  <div class="panel" id="customerForm">
+   <h2>ثبت مشتری جدید</h2>
+   <form id="cForm">
+    <div class="grid2">
+     <div><label>نام و نام خانوادگی *</label><input name="name" required placeholder="نام مشتری"></div>
+     <div><label>شماره موبایل *</label><input name="phone" required type="tel" placeholder="09..."></div>
+     <div><label>نوع مشتری</label><select name="role"><option>خریدار</option><option>فروشنده</option><option>مستأجر</option><option>موجر</option><option>سرمایه‌گذار</option></select></div>
+     <div><label>بودجه (تومان)</label><input name="budget" type="number" min="0"></div>
+     <div><label>شهر موردنظر</label><input name="city" placeholder="مثلاً شیراز"></div>
+     <div><label>محله موردنظر</label><input name="area" placeholder="مثلاً فرهنگ‌شهر"></div>
+     <div><label>نوع ملک درخواستی</label><select name="propertyType"><option>فرقی ندارد</option><option>آپارتمان</option><option>خانه / ویلایی</option><option>زمین</option><option>مغازه</option><option>دفتر کار</option></select></div>
+     <div><label>متراژ موردنظر</label><input name="size" placeholder="مثلاً ۱۳۰ تا ۱۶۰ متر"></div>
+     <div><label>تعداد خواب</label><input name="beds" type="number" min="0"></div>
+     <div><label>تاریخ پیگیری بعدی</label><input name="followDate" type="date"></div>
+    </div>
+    <label>توضیحات و خواسته‌های مشتری</label><textarea name="notes" placeholder="شرایط، اولویت‌ها و سابقه مکالمه..."></textarea>
+    <button class="btn primary" type="submit">ذخیره مشتری</button>
+   </form>
+  </div>
+  <div class="panel"><h2>فهرست مشتری‌ها</h2><input class="search" id="cSearch" placeholder="جست‌وجو بر اساس نام، شماره، منطقه..."><div id="customerList"></div></div>
+ </section>
+
+ <section id="about" class="view hidden">
+  <div class="panel">
+   <h2>درباره ملک‌یار</h2>
+   <p class="meta">ملک‌یار · دستیار هوشمند مشاور املاک</p>
+   <p><strong>سازنده: محمد عبدالهی</strong></p>
+   <p class="meta">نام انگلیسی: Mohammad Abdollahi</p>
+   <p class="meta">نسخه ۱.۰</p>
+  </div>
+ </section>
+
+ <section id="backup" class="view hidden">
+  <div class="panel">
+   <h2>پشتیبان‌گیری و بازیابی</h2>
+   <p class="meta">برای جلوگیری از ازدست‌رفتن اطلاعات، مرتباً یک نسخه پشتیبان بگیر و آن را در جای امنی نگه دار.</p>
+   <button class="btn primary" id="exportBtn">دریافت فایل پشتیبان</button>
+   <label for="importFile">بازیابی اطلاعات از فایل پشتیبان</label>
+   <input id="importFile" type="file" accept=".json,application/json">
+   <p class="hint">بازیابی، اطلاعات فعلی این برنامه را با اطلاعات فایل پشتیبان جایگزین می‌کند. قبل از بازیابی، از اطلاعات فعلی نسخه پشتیبان بگیر.</p>
+  </div>
+  <div class="panel">
+   <h2>درباره ذخیره‌سازی</h2>
+   <p class="meta">نسخه آزمایشی ملک‌یار اطلاعات را در حافظه مرورگر همین دستگاه نگه می‌دارد. پاک‌کردن داده‌های مرورگر یا حذف فایل/محیط اجرا ممکن است اطلاعات را پاک کند؛ بنابراین فایل پشتیبان را مرتب ذخیره کن.</p>
+   <button class="btn soft" id="clearBtn">پاک‌کردن همه اطلاعات</button>
+  </div>
+ </section>
+</main>
+<footer>ملک‌یار · دفتر املاک شخصی شما</footer>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='melkyar_v1_data';
+let db={properties:[],customers:[]};
+const fa=n=>Number(n||0).toLocaleString('fa-IR');
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'{}');db={properties:Array.isArray(x.properties)?x.properties:[],customers:Array.isArray(x.customers)?x.customers:[]}}catch(e){db={properties:[],customers:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function toast(s){const t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}
+function showTab(id){document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));render()}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function formObj(form){return Object.fromEntries(new FormData(form).entries())}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function propertyCard(p){return `<article class="item"><div class="itemtop"><div><h3>${safe(p.type)} ${safe(p.deal)}</h3><div class="meta">${safe(p.city)} ${safe(p.area)} · ${safe(p.areaSize)} متر · ${safe(p.beds||'—')} خواب</div></div><span class="tag">${safe(p.status)}</span></div><div class="price">${p.price?fa(p.price)+' تومان':'قیمت ثبت نشده'}</div><div class="meta">مالک: ${safe(p.owner||'—')} · تماس: ${safe(p.phone||'—')}<br>${safe(p.features||'')}</div><div class="actions"><button class="btn soft" onclick="editStatus('${p.id}')">تغییر وضعیت</button><button class="btn soft" onclick="removeItem('properties','${p.id}')">حذف</button></div></article>`}
+function customerCard(c){return `<article class="item"><div class="itemtop"><div><h3>${safe(c.name)}</h3><div class="meta">${safe(c.role)} · ${safe(c.phone)}</div></div><span class="tag">${safe(c.area||c.city||'بدون منطقه')}</span></div><div class="meta">بودجه: ${c.budget?fa(c.budget)+' تومان':'ثبت نشده'} · ${safe(c.propertyType||'')} · ${safe(c.size||'')}<br>پیگیری بعدی: ${safe(c.followDate||'تعیین نشده')}<br>${safe(c.notes||'')}</div><div class="actions"><button class="btn soft" onclick="removeItem('customers','${c.id}')">حذف</button></div></article>`}
+function render(){
+ document.getElementById('propertyCount').textContent=fa(db.properties.length);
+ document.getElementById('customerCount').textContent=fa(db.customers.length);
+ document.getElementById('activeCount').textContent=fa(db.properties.filter(p=>p.status==='موجود').length);
+ document.getElementById('followCount').textContent=fa(db.customers.filter(c=>c.followDate).length);
+ const pl=db.properties.slice().reverse(),cl=db.customers.slice().reverse();
+ document.getElementById('propertyList').innerHTML=pl.length?pl.filter(p=>JSON.stringify(p).includes(document.getElementById('pSearch').value.trim())).map(propertyCard).join(''):'<div class="empty">هنوز ملکی ثبت نشده است.</div>';
+ document.getElementById('customerList').innerHTML=cl.length?cl.filter(c=>JSON.stringify(c).includes(document.getElementById('cSearch').value.trim())).map(customerCard).join(''):'<div class="empty">هنوز مشتری ثبت نشده است.</div>';
+ document.getElementById('recentProperties').innerHTML=pl.slice(0,3).map(propertyCard).join('')||'<div class="empty">هنوز فایلی ثبت نشده است.</div>';
+ document.getElementById('recentCustomers').innerHTML=cl.slice(0,3).map(customerCard).join('')||'<div class="empty">هنوز مشتری ثبت نشده است.</div>';
+}
+document.getElementById('pForm').addEventListener('submit',e=>{e.preventDefault();const p=formObj(e.target);p.id=crypto.randomUUID?crypto.randomUUID():String(Date.now());p.createdAt=new Date().toISOString();db.properties.push(p);save();e.target.reset();toast('ملک با موفقیت ذخیره شد')});
+document.getElementById('cForm').addEventListener('submit',e=>{e.preventDefault();const c=formObj(e.target);c.id=crypto.randomUUID?crypto.randomUUID():String(Date.now());c.createdAt=new Date().toISOString();db.customers.push(c);save();e.target.reset();toast('مشتری با موفقیت ذخیره شد')});
+function removeItem(type,id){if(!confirm('از حذف این مورد مطمئنی؟'))return;db[type]=db[type].filter(x=>x.id!==id);save();toast('مورد حذف شد')}
+function editStatus(id){const p=db.properties.find(x=>x.id===id);if(!p)return;const s=prompt('وضعیت جدید را وارد کن: موجود، در حال مذاکره، فروخته‌شده، اجاره‌رفته، بایگانی',p.status);if(s){p.status=s;save();toast('وضعیت تغییر کرد')}}
+document.getElementById('pSearch').addEventListener('input',render);document.getElementById('cSearch').addEventListener('input',render);
+document.getElementById('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({app:'Melkyar',version:1,exportedAt:new Date().toISOString(),...db},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='melkyar-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);toast('فایل پشتیبان آماده شد')});
+document.getElementById('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!Array.isArray(x.properties)||!Array.isArray(x.customers))throw Error();if(!confirm('اطلاعات فعلی با فایل پشتیبان جایگزین شود؟'))return;db={properties:x.properties,customers:x.customers};save();toast('بازیابی انجام شد')}catch(err){alert('فایل پشتیبان معتبر نیست.')}e.target.value=''});
+document.getElementById('clearBtn').addEventListener('click',()=>{if(confirm('تمام ملک‌ها و مشتری‌ها برای همیشه از این مرورگر پاک شوند؟')){db={properties:[],customers:[]};save();toast('اطلاعات پاک شد')}});
+load();render();
+</script>
+</body></html>
